@@ -306,7 +306,7 @@ function setupDialogs() {
       status.className = "form-status";
       status.textContent = "Preparando la descarga…";
       submitButton.disabled = true;
-      trackEvent("Solicitar planilla gratuita: formulario completado");
+      trackEvent("planilla_formulario_completado");
 
       try {
         if (hasOptionalData && data.generalConsent) {
@@ -395,9 +395,9 @@ function setupDialogs() {
   });
 }
 
-function trackEvent(name, props) {
-  if (typeof window.plausible !== "function") return;
-  window.plausible(name, props ? { props } : undefined);
+function trackEvent(name, params) {
+  if (typeof window.gtag !== "function") return;
+  window.gtag("event", name, params);
 }
 
 function setupAnalytics() {
@@ -406,7 +406,7 @@ function setupAnalytics() {
     if (analyticsTarget) trackEvent(analyticsTarget.dataset.analytics);
 
     const whatsappTarget = event.target.closest("[data-whatsapp]");
-    if (whatsappTarget) trackEvent("Apertura de WhatsApp", { origen: whatsappTarget.dataset.whatsapp });
+    if (whatsappTarget) trackEvent("apertura_whatsapp", { origen: whatsappTarget.dataset.whatsapp });
   });
 }
 

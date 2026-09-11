@@ -31,10 +31,13 @@
     "description": "Plataforma de beneficios, productos y servicios para pasajeros."
   }
   </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-Y8X0S94ZWL"></script>
   <script>
-    window.plausible = window.plausible || function () { (window.plausible.q = window.plausible.q || []).push(arguments); };
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag("js", new Date());
+    gtag("config", "G-Y8X0S94ZWL", { anonymize_ip: true });
   </script>
-  <script defer data-domain="xergio1625.github.io" src="https://plausible.io/js/script.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Saltar al contenido</a>
@@ -95,7 +98,7 @@
           <p>Agua mineral con/sin gas y pañuelos desechables de entrega inmediata a bordo. Confirma disponibilidad y paga por transferencia o en efectivo.</p>
         </div>
         <div class="catalog-tools catalog-tools-single reveal" role="search">
-          <label class="search-field"><span class="sr-only">Buscar productos disponibles a bordo</span><i data-lucide="search" aria-hidden="true"></i><input type="search" data-catalog-search="onboard" data-analytics="Buscar productos disponibles a bordo" placeholder="Buscar agua o pañuelos..." autocomplete="off"></label>
+          <label class="search-field"><span class="sr-only">Buscar productos disponibles a bordo</span><i data-lucide="search" aria-hidden="true"></i><input type="search" data-catalog-search="onboard" data-analytics="buscar_productos_abordo" placeholder="Buscar agua o pañuelos..." autocomplete="off"></label>
         </div>
         <p class="results-status" data-results-status="onboard" aria-live="polite">Cargando productos…</p>
         <div class="product-grid" data-product-grid="onboard" aria-busy="true"></div>
@@ -119,7 +122,7 @@
             <li><i data-lucide="check" aria-hidden="true"></i>Formularios y automatizaciones mediante macros</li>
             <li><i data-lucide="check" aria-hidden="true"></i>Archivo editable para Excel de escritorio</li>
           </ul>
-          <button class="button button-primary" type="button" data-open-gift data-analytics="Solicitar planilla gratuita">Solicitar planilla gratuita</button>
+          <button class="button button-primary" type="button" data-open-gift data-analytics="solicitar_planilla_gratuita">Solicitar planilla gratuita</button>
           <p class="form-note">Excel puede bloquear las macros de archivos descargados. Habilítalas únicamente si recibiste el archivo desde esta página y confías en su origen.</p>
         </div>
       </div>
@@ -139,7 +142,7 @@
             </div>
             <div class="finance-steps"><span>Recibe la guía</span><i data-lucide="arrow-right"></i><span>Define tu objetivo</span><i data-lucide="arrow-right"></i><span>Conversa si tiene sentido</span></div>
             <div class="button-row">
-              <button class="button button-light" type="button" data-open-finance data-analytics="Recibir guía gratuita">Recibir guía gratuita</button>
+              <button class="button button-light" type="button" data-open-finance data-analytics="recibir_guia_gratuita">Recibir guía gratuita</button>
             </div>
             <p>La guía no exige registrarte en una plataforma. EBC Financial Group solo se presenta después de educación, interés explícito y una conversación de calificación.</p>
             <p class="risk-note"><strong>Información importante:</strong> este contenido es educativo y no constituye asesoría financiera. Los productos apalancados implican un riesgo elevado de pérdida. Podemos recibir una compensación por registros mediante enlaces autorizados.</p>
@@ -156,7 +159,7 @@
             <p>Desarrollamos páginas web, aplicaciones y automatizaciones para presentar servicios, organizar información y mejorar procesos.</p>
             <p>Si llegaste escaneando el QR y quieres una página como esta para mostrar tu negocio, productos o beneficios, puedes solicitar una cotización.</p>
             <ul class="feature-pills"><li>Páginas web</li><li>Aplicaciones web</li><li>Automatización</li><li>Integraciones con IA</li></ul>
-            <a class="button button-primary" data-whatsapp="smartsoft" data-analytics="Cotizar mi página o aplicación" href="#contacto">Cotizar mi página o aplicación</a>
+            <a class="button button-primary" data-whatsapp="smartsoft" data-analytics="cotizar_software" href="#contacto">Cotizar mi página o aplicación</a>
           </div>
         </div>
       </section>
@@ -176,7 +179,7 @@
               <div><span>Promoción de referido</span><strong>Obtén CLP 120.000 en ganancias adicionales</strong><p>Completa tus primeros 60 viajes con usuarios dentro de un plazo de 20 días.</p></div>
             </div>
             <div class="button-row">
-              <a class="button button-dark" href="https://drivers.uber.com/i/huzxm5b" data-analytics="Inscribirme en Uber Driver" target="_blank" rel="sponsored noopener noreferrer"><i data-lucide="car-front" aria-hidden="true"></i>Inscribirme en Uber Driver</a>
+              <a class="button button-dark" href="https://drivers.uber.com/i/huzxm5b" data-analytics="inscribirse_uber_driver" target="_blank" rel="sponsored noopener noreferrer"><i data-lucide="car-front" aria-hidden="true"></i>Inscribirme en Uber Driver</a>
             </div>
             <p class="referral-terms">La promoción, elegibilidad, plazo y pago son administrados por Uber y pueden estar sujetos a condiciones o cambios. Revisa los términos mostrados al registrarte.</p>
           </div>
@@ -190,7 +193,7 @@
               <li><i data-lucide="check" aria-hidden="true"></i>Catálogo y servicios adaptados a tu propuesta</li>
               <li><i data-lucide="check" aria-hidden="true"></i>Entrega coordinada después de verificar tu registro</li>
             </ul>
-            <a class="button button-primary" data-whatsapp="uber-landing" data-analytics="Solicitar mi landing" href="#"><i data-lucide="message-circle" aria-hidden="true"></i>Solicitar mi landing</a>
+            <a class="button button-primary" data-whatsapp="uber-landing" data-analytics="solicitar_landing" href="#"><i data-lucide="message-circle" aria-hidden="true"></i>Solicitar mi landing</a>
             <p class="landing-offer-note">Esta landing es un beneficio independiente ofrecido por el Club; no forma parte de la promoción ni de los servicios de Uber.</p>
           </aside>
         </div>
@@ -205,7 +208,7 @@
           <details><summary>¿Qué ocurre si Mercado Pago no está disponible?<i data-lucide="plus"></i></summary><p>Puedes solicitar los datos de transferencia por WhatsApp o pagar en efectivo si esa opción aparece en el producto.</p></details>
           <details><summary>¿La evaluación de VigaHome tiene costo?<i data-lucide="plus"></i></summary><p>La disponibilidad, cobertura y posibles costos se confirman directamente antes de agendar.</p></details>
           <details><summary>¿EBC Financial Group entrega recomendaciones de inversión en esta página?<i data-lucide="plus"></i></summary><p>No. El contenido es educativo general. No damos señales, promesas de rentabilidad ni recomendaciones personalizadas.</p></details>
-          <details><summary>¿Cómo usan mis datos?<i data-lucide="plus"></i></summary><p>Solo se envían a HubSpot cuando das tu consentimiento. Usamos Plausible Analytics, una herramienta sin cookies que no te identifica, para saber de forma agregada qué secciones y botones se usan más. No guardamos email ni teléfono en el almacenamiento local del navegador.</p></details>
+          <details><summary>¿Cómo usan mis datos?<i data-lucide="plus"></i></summary><p>Solo se envían a HubSpot cuando das tu consentimiento. Usamos Google Analytics 4 con IP anonimizada para saber qué secciones y botones se usan más; esas estadísticas no se cruzan con tu nombre, teléfono o correo. No guardamos email ni teléfono en el almacenamiento local del navegador.</p></details>
         </div>
       </div>
     </section>
@@ -272,7 +275,7 @@
       <button class="icon-button modal-close" type="button" data-close-dialog aria-label="Cerrar"><i data-lucide="x"></i></button>
       <p class="eyebrow">Privacidad</p><h2 id="privacy-title">Tus datos, con un propósito claro</h2>
       <p>Los formularios envían únicamente los datos visibles, consentimientos y atribución de campaña a HubSpot. No almacenamos datos personales en localStorage ni solicitamos información financiera sensible.</p>
-      <p>Usamos Plausible Analytics para medir visitas y clics en botones clave. Es una herramienta sin cookies de terceros que no arma un perfil individual de cada visitante; solo entrega estadísticas agregadas y anónimas.</p>
+      <p>Usamos Google Analytics 4 para medir visitas y clics en botones clave. Utiliza cookies propias (no de terceros) para diferenciar sesiones, con la IP anonimizada. No cruzamos esta información con tu nombre, teléfono o correo.</p>
       <p>Los datos de contacto y responsables definitivos deben configurarse antes de publicar esta página.</p>
       <button class="button button-dark" type="button" data-close-dialog>Entendido</button>
     </div>
