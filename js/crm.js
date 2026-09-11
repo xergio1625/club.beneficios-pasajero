@@ -9,22 +9,13 @@ function getAttribution() {
   };
 }
 
-function getFormGuid(leadType) {
-  if (leadType === "finance") return APP_CONFIG.hubspot.forms.finance;
-  if (leadType === "service") return APP_CONFIG.hubspot.forms.service;
-  return APP_CONFIG.hubspot.forms.gift;
-}
-
 function buildMessage(data, attribution) {
-  const details = [
+  return [
     `Interés: ${data.leadType}`,
     `Origen QR: ${attribution.qrSource}`,
     `Campaña: ${attribution.campaign}`,
-    `Medio: ${attribution.medium}`,
-    `Consentimiento financiero: ${data.financialConsent ? "Sí" : "No"}`
-  ];
-  if (data.leadType === "finance") details.push(`Seguimiento educativo: ${data.followupConsent ? "Sí" : "No"}`);
-  return details.join(" | ");
+    `Medio: ${attribution.medium}`
+  ].join(" | ");
 }
 
 function buildFields(data, attribution) {
@@ -42,26 +33,19 @@ function buildFields(data, attribution) {
     fields.push(
       { name: properties.interest, value: data.leadType },
       { name: properties.qrSource, value: attribution.qrSource },
-      { name: properties.campaign, value: attribution.campaign },
-      { name: properties.financialConsent, value: data.financialConsent ? "true" : "false" }
+      { name: properties.campaign, value: attribution.campaign }
     );
-    if (data.leadType === "finance") {
-      fields.push(
-        { name: properties.leadMagnet, value: "guia-segundo-ingreso" },
-        { name: properties.followupConsent, value: data.followupConsent ? "true" : "false" }
-      );
-    }
   }
 
   return fields;
 }
 
-export function isHubSpotConfigured(leadType) {
-  return Boolean(APP_CONFIG.hubspot.portalId && getFormGuid(leadType));
+export function isHubSpotConfigured() {
+  return Boolean(APP_CONFIG.hubspot.portalId && APP_CONFIG.hubspot.forms.gift);
 }
 
 export async function submitLead(data) {
-  const formGuid = getFormGuid(data.leadType);
+  const formGuid = APP_CONFIG.hubspot.forms.gift;
   if (!APP_CONFIG.hubspot.portalId || !formGuid) {
     return { ok: false, configured: false };
   }

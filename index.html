@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Regalos, compras a bordo y servicios especializados para pasajeros en Chile.">
+  <meta name="description" content="Regalos y servicios especializados para pasajeros en Chile.">
   <meta name="theme-color" content="#087e8b">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://xergio1625.github.io/club.beneficios-pasajero/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_CL">
   <meta property="og:title" content="Club de Beneficios del Pasajero">
-  <meta property="og:description" content="Servicios para acompañar a bordo: regalos, compras rápidas y oportunidades seleccionadas.">
+  <meta property="og:description" content="Servicios para acompañar a bordo: regalos y oportunidades seleccionadas.">
   <meta property="og:image" content="./assets/images/og-cover.webp">
   <meta property="og:url" content="https://xergio1625.github.io/club.beneficios-pasajero/">
   <meta name="twitter:card" content="summary_large_image">
@@ -50,7 +50,6 @@
       </a>
       <div class="nav-links" id="nav-menu" data-nav-menu>
         <a href="#inicio">Inicio</a>
-        <a href="#compra-abordo">A bordo</a>
         <a href="#beneficios">Regalo</a>
         <a href="#capital-bridge">Finanzas</a>
         <a href="#smartsoft">Software</a>
@@ -75,10 +74,7 @@
         <h1 id="hero-title">Servicios para acompañar a bordo</h1>
         <p class="hero-lede">Regalos, descuentos, servicios especializados y oportunidades exclusivas mientras viajas.</p>
         <div class="button-row">
-          <button class="button button-primary" type="button" data-open-gift>
-            <i data-lucide="gift" aria-hidden="true"></i>Recibir regalo
-          </button>
-          <a class="button button-secondary" href="#beneficios">
+          <a class="button button-primary" href="#beneficios">
             Ver beneficios<i data-lucide="arrow-down" aria-hidden="true"></i>
           </a>
         </div>
@@ -87,22 +83,6 @@
           <span><i data-lucide="shield-check" aria-hidden="true"></i>Compra informada</span>
           <span><i data-lucide="message-circle" aria-hidden="true"></i>Atención directa</span>
         </div>
-      </div>
-    </section>
-
-    <section class="section catalog-section onboard-section" id="compra-abordo" aria-labelledby="onboard-title">
-      <div class="container">
-        <div class="section-heading reveal">
-          <p class="eyebrow">Disponible durante el trayecto</p>
-          <h2 id="onboard-title">Compra durante tu viaje</h2>
-          <p>Agua mineral con/sin gas y pañuelos desechables de entrega inmediata a bordo. Confirma disponibilidad y paga por transferencia o en efectivo.</p>
-        </div>
-        <div class="catalog-tools catalog-tools-single reveal" role="search">
-          <label class="search-field"><span class="sr-only">Buscar productos disponibles a bordo</span><i data-lucide="search" aria-hidden="true"></i><input type="search" data-catalog-search="onboard" data-analytics="buscar_productos_abordo" placeholder="Buscar agua o pañuelos..." autocomplete="off"></label>
-        </div>
-        <p class="results-status" data-results-status="onboard" aria-live="polite">Cargando productos…</p>
-        <div class="product-grid" data-product-grid="onboard" aria-busy="true"></div>
-        <noscript><p class="notice">Activa JavaScript para consultar el catálogo dinámico. También puedes pedir disponibilidad por WhatsApp.</p></noscript>
       </div>
     </section>
 
@@ -124,32 +104,23 @@
           </ul>
           <button class="button button-primary" type="button" data-open-gift data-analytics="solicitar_planilla_gratuita">Solicitar planilla gratuita</button>
           <p class="form-note">Excel puede bloquear las macros de archivos descargados. Habilítalas únicamente si recibiste el archivo desde esta página y confías en su origen.</p>
+          <p class="ebc-inline-note">¿Ya conoces EBC Financial Group? <a data-ebc-link data-analytics="hacerse_cliente_ebc" href="#">Hazte cliente aquí</a>.</p>
         </div>
+      </div>
+
+      <div class="container ebc-panel faq-list" id="capital-bridge">
+        <details>
+          <summary>¿Qué es EBC Financial Group?<i data-lucide="plus"></i></summary>
+          <div class="ebc-details-body">
+            <p>EBC Financial Group es un bróker internacional regulado que da acceso a mercados financieros globales (forex, índices, materias primas). Es una alternativa para quienes, después de ordenar sus ingresos y gastos, quieren explorar un segundo ingreso; no es un paso obligatorio.</p>
+            <p class="risk-note"><strong>Información importante:</strong> este contenido es educativo y no constituye asesoría financiera. Los productos apalancados implican un riesgo elevado de pérdida. Podemos recibir una compensación por registros mediante enlaces autorizados.</p>
+            <a class="button button-dark" data-ebc-link data-analytics="hacerse_cliente_ebc" href="#">Hacerme cliente de EBC</a>
+          </div>
+        </details>
       </div>
     </section>
 
     <div id="servicios">
-      <section class="service-band finance-band" id="capital-bridge" aria-labelledby="finance-title">
-        <div class="container service-layout reveal">
-          <div class="service-media"><img src="./assets/images/service-markets.webp" width="800" height="650" loading="lazy" alt="Gráficos financieros en una pantalla de análisis"></div>
-          <div class="service-content">
-            <p class="eyebrow">EBC Financial Group · Educación financiera</p>
-            <h2 id="finance-title">Construye un segundo ingreso con método</h2>
-            <p>Ordena tus finanzas, evalúa alternativas de ingreso y comprende la inversión internacional antes de decidir. Sin promesas de rentabilidad ni presión para abrir una cuenta.</p>
-            <div class="benefit-grid">
-              <div><i data-lucide="wallet-cards"></i><strong>Ordena tu punto de partida</strong><span>Define una meta sin comprometer gastos esenciales.</span></div>
-              <div><i data-lucide="split"></i><strong>Compara alternativas</strong><span>Evalúa tiempo, capital, liquidez y riesgo.</span></div>
-            </div>
-            <div class="finance-steps"><span>Recibe la guía</span><i data-lucide="arrow-right"></i><span>Define tu objetivo</span><i data-lucide="arrow-right"></i><span>Conversa si tiene sentido</span></div>
-            <div class="button-row">
-              <button class="button button-light" type="button" data-open-finance data-analytics="recibir_guia_gratuita">Recibir guía gratuita</button>
-            </div>
-            <p>La guía no exige registrarte en una plataforma. EBC Financial Group solo se presenta después de educación, interés explícito y una conversación de calificación.</p>
-            <p class="risk-note"><strong>Información importante:</strong> este contenido es educativo y no constituye asesoría financiera. Los productos apalancados implican un riesgo elevado de pérdida. Podemos recibir una compensación por registros mediante enlaces autorizados.</p>
-          </div>
-        </div>
-      </section>
-
       <section class="service-band software-band" id="smartsoft" aria-labelledby="software-title">
         <div class="container service-layout service-layout-reverse reveal">
           <div class="service-media"><img src="./assets/images/service-software.webp" width="800" height="650" loading="lazy" alt="Panel digital con gráficos de una aplicación web"></div>
@@ -204,9 +175,6 @@
       <div class="container faq-layout">
         <div class="section-heading reveal"><p class="eyebrow">Preguntas frecuentes</p><h2 id="faq-title">Antes de elegir</h2><p>Información directa sobre disponibilidad, pagos y servicios.</p></div>
         <div class="faq-list reveal">
-          <details><summary>¿Cómo compro un producto durante el viaje?<i data-lucide="plus"></i></summary><p>Confirma disponibilidad con el conductor, elige un método habilitado y presenta el comprobante cuando corresponda.</p></details>
-          <details><summary>¿Qué ocurre si Mercado Pago no está disponible?<i data-lucide="plus"></i></summary><p>Puedes solicitar los datos de transferencia por WhatsApp o pagar en efectivo si esa opción aparece en el producto.</p></details>
-          <details><summary>¿La evaluación de VigaHome tiene costo?<i data-lucide="plus"></i></summary><p>La disponibilidad, cobertura y posibles costos se confirman directamente antes de agendar.</p></details>
           <details><summary>¿EBC Financial Group entrega recomendaciones de inversión en esta página?<i data-lucide="plus"></i></summary><p>No. El contenido es educativo general. No damos señales, promesas de rentabilidad ni recomendaciones personalizadas.</p></details>
           <details><summary>¿Cómo usan mis datos?<i data-lucide="plus"></i></summary><p>Solo se envían a HubSpot cuando das tu consentimiento. Usamos Google Analytics 4 con IP anonimizada para saber qué secciones y botones se usan más; esas estadísticas no se cruzan con tu nombre, teléfono o correo. No guardamos email ni teléfono en el almacenamiento local del navegador.</p></details>
         </div>
@@ -233,36 +201,23 @@
 
   <a class="whatsapp-float" data-whatsapp="general" href="#" aria-label="Contactar por WhatsApp"><i data-lucide="message-circle" aria-hidden="true"></i></a>
 
-  <dialog class="modal" id="welcome-dialog" aria-labelledby="welcome-title">
-    <div class="modal-card modal-welcome">
-      <button class="icon-button modal-close" type="button" data-close-dialog aria-label="Cerrar"><i data-lucide="x"></i></button>
-      <div class="modal-icon"><i data-lucide="route"></i></div>
-      <p class="eyebrow">Bienvenido a bordo</p>
-      <h2 id="welcome-title">Este viaje tiene beneficios</h2>
-      <p>Explora productos disponibles ahora, descubre servicios y solicita tu planilla gratuita de ingresos y gastos.</p>
-      <div class="button-row"><button class="button button-primary" type="button" data-welcome-gift>Ver regalo</button><button class="button button-quiet" type="button" data-close-dialog>Explorar primero</button></div>
-    </div>
-  </dialog>
-
   <dialog class="modal" id="lead-dialog" aria-labelledby="lead-title">
     <div class="modal-card">
       <button class="icon-button modal-close" type="button" data-close-dialog aria-label="Cerrar"><i data-lucide="x"></i></button>
-      <p class="eyebrow" data-lead-eyebrow>Plantilla gratuita</p>
-      <h2 id="lead-title" data-lead-title>Recibe tu planilla de ingresos y gastos</h2>
-      <p data-lead-description>Completa tus datos para descargar la planilla en Excel y ordenar tus ingresos y gastos en un solo lugar.</p>
+      <p class="eyebrow">Plantilla gratuita</p>
+      <h2 id="lead-title">Recibe tu planilla de ingresos y gastos</h2>
+      <p>Completa tus datos para descargar la planilla en Excel y ordenar tus ingresos y gastos en un solo lugar.</p>
       <form class="lead-form" id="lead-form" novalidate>
         <input type="hidden" name="leadType" value="gift">
         <p class="form-note">Puedes descargar la planilla sin dejar tus datos. Si quieres, completa los campos opcionales abajo.</p>
-        <button class="button button-primary button-full" type="submit"><span data-submit-label>Descargar planilla</span><i data-lucide="download"></i></button>
+        <button class="button button-primary button-full" type="submit"><span>Descargar planilla</span><i data-lucide="download"></i></button>
         <div class="optional-fields">
           <div class="field-row">
             <label><span>Nombre (opcional)</span><input type="text" name="firstname" autocomplete="given-name" maxlength="80"></label>
             <label><span>WhatsApp (opcional)</span><input type="tel" name="phone" autocomplete="tel" inputmode="tel" placeholder="+56 9 1234 5678" maxlength="24"></label>
           </div>
-          <label data-email-field><span>Correo electrónico (opcional)</span><input type="email" name="email" autocomplete="email" maxlength="120"></label>
+          <label><span>Correo electrónico (opcional)</span><input type="email" name="email" autocomplete="email" maxlength="120"></label>
           <label class="checkbox-field"><input type="checkbox" name="generalConsent"><span>Opcional: acepto que mis datos se envíen a HubSpot para gestionar esta solicitud y recibir el recurso.</span></label>
-          <label class="checkbox-field followup-consent" hidden><input type="checkbox" name="followupConsent"><span>Quiero recibir por WhatsApp contenido educativo y seguimiento personalizado. Puedo darme de baja cuando quiera.</span></label>
-          <label class="checkbox-field financial-consent" hidden><input type="checkbox" name="financialConsent"><span>Acepto recibir información educativa sobre mercados y comunicaciones relacionadas con EBC.</span></label>
           <p class="form-note">No almacenamos estos datos en tu dispositivo. Puedes retirar tu consentimiento en cualquier momento.</p>
         </div>
         <div class="form-status" data-form-status aria-live="polite"></div>
@@ -280,13 +235,6 @@
       <button class="button button-dark" type="button" data-close-dialog>Entendido</button>
     </div>
   </dialog>
-
-  <template id="product-template">
-    <article class="product-card reveal">
-      <div class="product-image-wrap"><img class="product-image" width="640" height="480" loading="lazy" alt=""><span class="availability-badge"></span></div>
-      <div class="product-content"><div class="product-meta"><span class="product-brand"></span><span class="product-condition"></span></div><h3 class="product-name"></h3><p class="product-description"></p><div class="product-footer"><strong class="product-price"></strong><button class="button button-small button-dark product-action" type="button">Ver opciones</button></div><div class="payment-options" hidden></div></div>
-    </article>
-  </template>
 
   <script type="module" src="./js/app.js?v=20260726-inventory"></script>
 </body>

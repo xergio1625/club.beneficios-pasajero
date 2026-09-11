@@ -1,5 +1,4 @@
 import { APP_CONFIG, buildWhatsAppUrl, isPlaceholder } from "./config.js";
-import { initCatalog } from "./catalog.js?v=20260726-inventory";
 import { submitLead } from "./crm.js";
 
 const storage = {
@@ -113,10 +112,6 @@ function setupReveal() {
       element.dataset.reveal = element.classList.contains("service-layout-reverse") ? "right" : "left";
     } else if (element.matches(".section-heading")) {
       element.dataset.reveal = "heading";
-    } else if (element.matches(".quick-link, .product-card")) {
-      element.dataset.reveal = "card";
-      const siblings = [...element.parentElement.children].filter((item) => item.matches(".quick-link, .product-card"));
-      element.style.setProperty("--reveal-delay", `${Math.min(siblings.indexOf(element) * 70, 280)}ms`);
     }
   };
 
@@ -193,7 +188,6 @@ function setupExternalLinks() {
 }
 
 function setupDialogs() {
-  const welcomeDialog = document.querySelector("#welcome-dialog");
   const leadDialog = document.querySelector("#lead-dialog");
   const privacyDialog = document.querySelector("#privacy-dialog");
   const leadForm = document.querySelector("#lead-form");
@@ -223,64 +217,24 @@ function setupDialogs() {
     });
   });
 
-  const setLeadMode = (mode) => {
-    if (!leadForm || !leadDialog) return;
-    const finance = mode === "finance";
-    leadForm.reset();
-    leadForm.elements.leadType.value = finance ? "finance" : "gift";
-    leadDialog.querySelector("[data-lead-eyebrow]").textContent = finance ? "Educación financiera" : "Plantilla gratuita";
-    leadDialog.querySelector("[data-lead-title]").textContent = finance ? "Recibe Segundo ingreso con método" : "Recibe tu planilla de ingresos y gastos";
-    leadDialog.querySelector("[data-lead-description]").textContent = finance
-      ? "Ordena tus finanzas, compara alternativas y comprende los riesgos. Nombre y WhatsApp son obligatorios; el correo es opcional."
-      : "Descarga la planilla directamente. Si quieres, deja tus datos opcionales más abajo para recibir seguimiento.";
-    leadDialog.querySelector("[data-submit-label]").textContent = finance ? "Recibir guía gratuita" : "Descargar planilla";
-    const emailField = leadDialog.querySelector("[data-email-field]");
-    emailField.querySelector("span").textContent = finance ? "Correo electrónico (opcional)" : "Correo electrónico (opcional)";
-    emailField.querySelector("input").required = false;
-    const followupField = leadDialog.querySelector(".followup-consent");
-    followupField.hidden = !finance;
-    const financialField = leadDialog.querySelector(".financial-consent");
-    financialField.hidden = !finance;
-    financialField.querySelector("input").required = finance;
-    const generalConsent = leadForm.querySelector("input[name='generalConsent']");
-    if (generalConsent) generalConsent.required = false;
-    const status = leadDialog.querySelector("[data-form-status]");
-    status.textContent = "";
-    status.className = "form-status";
-  };
-
   document.querySelectorAll("[data-open-gift]").forEach((button) => {
     button.addEventListener("click", () => {
-      setLeadMode("gift");
+      leadForm?.reset();
+      const status = leadDialog?.querySelector("[data-form-status]");
+      if (status) {
+        status.textContent = "";
+        status.className = "form-status";
+      }
       openDialog(leadDialog, button);
     });
   });
 
-  document.querySelector("[data-open-finance]")?.addEventListener("click", (event) => {
-    setLeadMode("finance");
-    openDialog(leadDialog, event.currentTarget);
-  });
-
   document.querySelector("[data-open-privacy]")?.addEventListener("click", (event) => openDialog(privacyDialog, event.currentTarget));
-
-  document.querySelector("[data-welcome-gift]")?.addEventListener("click", (event) => {
-    closeDialog(welcomeDialog);
-    setLeadMode("gift");
-    openDialog(leadDialog, event.currentTarget);
-  });
-
-  if (!storage.get("club-welcome-seen")) {
-    window.setTimeout(() => {
-      storage.set("club-welcome-seen", "true");
-      openDialog(welcomeDialog, null);
-    }, 900);
-  }
 
   leadForm?.addEventListener("submit", async (event) => {
     event.preventDefault();
 
     const formData = new FormData(leadForm);
-    const leadType = formData.get("leadType");
     const status = leadForm.querySelector("[data-form-status]");
     const submitButton = leadForm.querySelector("button[type='submit']");
     const triggerGiftDownload = () => {
@@ -292,103 +246,34 @@ function setupDialogs() {
       download.remove();
     };
 
-    if (leadType === "gift") {
-      const data = {
-        leadType,
-        firstname: String(formData.get("firstname") || "").trim(),
-        phone: String(formData.get("phone") || "").trim(),
-        email: String(formData.get("email") || "").trim(),
-        generalConsent: formData.get("generalConsent") === "on",
-        followupConsent: formData.get("followupConsent") === "on",
-        financialConsent: formData.get("financialConsent") === "on"
-      };
-      const hasOptionalData = Boolean(data.firstname || data.phone || data.email);
-      status.className = "form-status";
-      status.textContent = "Preparando la descarga…";
-      submitButton.disabled = true;
-      trackEvent("planilla_formulario_completado");
-
-      try {
-        if (hasOptionalData && data.generalConsent) {
-          await submitLead(data);
-        }
-        status.classList.add("is-success");
-        status.textContent = data.firstname || data.phone || data.email
-          ? "Tu planilla comenzará a descargarse. Gracias por dejar tus datos opcionales."
-          : "Tu planilla comenzará a descargarse.";
-        triggerGiftDownload();
-        leadForm.reset();
-      } catch (error) {
-        console.error(error);
-        status.classList.add("is-error");
-        status.textContent = "La descarga comenzará de todas formas. Si quieres, puedes seguir por WhatsApp.";
-        triggerGiftDownload();
-      } finally {
-        submitButton.disabled = false;
-      }
-      return;
-    }
-
-    if (!leadForm.reportValidity()) return;
-
-    let phone = String(formData.get("phone") || "").trim();
-    const phoneInput = leadForm.elements.phone;
-    const phoneDigits = phone.replace(/\D/g, "");
-    const normalizedPhone = phoneDigits.startsWith("56") ? phoneDigits : `56${phoneDigits}`;
-    if (!/^569\d{8}$/.test(normalizedPhone)) {
-      phoneInput.setAttribute("aria-invalid", "true");
-      phoneInput.setCustomValidity("Ingresa un WhatsApp chileno válido, por ejemplo +56 9 1234 5678.");
-      phoneInput.reportValidity();
-      phoneInput.addEventListener("input", () => {
-        phoneInput.removeAttribute("aria-invalid");
-        phoneInput.setCustomValidity("");
-      }, { once: true });
-      return;
-    }
-    phone = `+${normalizedPhone}`;
-
     const data = {
-      leadType,
+      leadType: "gift",
       firstname: String(formData.get("firstname") || "").trim(),
-      phone,
+      phone: String(formData.get("phone") || "").trim(),
       email: String(formData.get("email") || "").trim(),
-      generalConsent: formData.get("generalConsent") === "on",
-      followupConsent: formData.get("followupConsent") === "on",
-      financialConsent: formData.get("financialConsent") === "on"
+      generalConsent: formData.get("generalConsent") === "on"
     };
+    const hasOptionalData = Boolean(data.firstname || data.phone || data.email);
     status.className = "form-status";
-    status.textContent = "Enviando tu solicitud…";
+    status.textContent = "Preparando la descarga…";
     submitButton.disabled = true;
+    trackEvent("planilla_formulario_completado");
 
     try {
-      const result = await submitLead(data);
-      if (result.ok) {
-        status.classList.add("is-success");
-        status.textContent = "Solicitud recibida. Tu guía está lista.";
-        const guideLink = document.createElement("a");
-        guideLink.href = "./assets/documents/guia-segundo-ingreso.html";
-        guideLink.target = "_blank";
-        guideLink.rel = "noopener";
-        guideLink.className = "text-link";
-        guideLink.textContent = "Abrir la guía";
-        status.append(document.createElement("br"), guideLink);
-        leadForm.reset();
-      } else {
-        status.classList.add("is-error");
-        status.textContent = "HubSpot aún no está configurado. Continúa por WhatsApp para solicitar la guía.";
-        const message = `Hola, soy ${data.firstname}. Quiero solicitar la guía Segundo ingreso con método.`;
-        const fallback = document.createElement("a");
-        fallback.href = buildWhatsAppUrl(message);
-        fallback.target = "_blank";
-        fallback.rel = "noopener noreferrer";
-        fallback.className = "text-link";
-        fallback.textContent = "Continuar por WhatsApp";
-        status.append(document.createElement("br"), fallback);
+      if (hasOptionalData && data.generalConsent) {
+        await submitLead(data);
       }
+      status.classList.add("is-success");
+      status.textContent = data.firstname || data.phone || data.email
+        ? "Tu planilla comenzará a descargarse. Gracias por dejar tus datos opcionales."
+        : "Tu planilla comenzará a descargarse.";
+      triggerGiftDownload();
+      leadForm.reset();
     } catch (error) {
-      status.classList.add("is-error");
-      status.textContent = "No pudimos conectar con HubSpot. Tus datos no se guardaron; intenta nuevamente o usa WhatsApp.";
       console.error(error);
+      status.classList.add("is-error");
+      status.textContent = "La descarga comenzará de todas formas. Si quieres, puedes seguir por WhatsApp.";
+      triggerGiftDownload();
     } finally {
       submitButton.disabled = false;
     }
@@ -433,7 +318,7 @@ function setupQrCode() {
   });
 }
 
-async function init() {
+function init() {
   document.querySelectorAll("[data-current-year]").forEach((element) => {
     element.textContent = String(new Date().getFullYear());
   });
@@ -444,7 +329,6 @@ async function init() {
   setupAnalytics();
   setupVisitCounter();
   setupReveal();
-  await initCatalog();
   const scheduleLibraries = () => window.setTimeout(loadDeferredLibraries, 500);
   if (document.readyState === "complete") scheduleLibraries();
   else window.addEventListener("load", scheduleLibraries, { once: true });
