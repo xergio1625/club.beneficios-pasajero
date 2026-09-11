@@ -5,8 +5,8 @@ export const APP_CONFIG = Object.freeze({
   whatsappNumber: "+56991495704",
   email: "xergio.1625@gmail.com",
   social: {
-    instagram: "https://instagram.com/TU_USUARIO",
-    linkedin: "www.linkedin.com/in/sergio-inostroza-riffo-409964123"
+    instagram: "https://www.instagram.com/sergio.inostroza_ebc",
+    linkedin: "https://www.linkedin.com/in/sergio-inostroza-riffo-409964123"
   },
   ebcPartnerUrl: "https://client.ebccrm.com/signup?linkCode=D2953963-a07",
   hubspot: {
