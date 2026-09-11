@@ -825,11 +825,6 @@ html[data-theme="dark"] .mobile-band {
   background: var(--bg);
 }
 
-.negotiated-section {
-  border-top: 1px solid var(--border);
-  background: var(--surface);
-}
-
 .onboard-section {
   border-top: 1px solid var(--border);
 }
