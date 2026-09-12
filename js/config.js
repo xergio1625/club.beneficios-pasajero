@@ -28,7 +28,7 @@ export const APP_CONFIG = Object.freeze({
     }
   },
   messages: {
-    general: "Hola, conocí el Club de Beneficios durante mi viaje y quisiera más información.",
+    general: "Hola, conocí Punto de Partida durante mi viaje y quisiera más información.",
     smartsoft: "Hola, vi la landing mediante el QR y quisiera cotizar una página, aplicación web o proyecto de software similar.",
     "uber-landing": "Hola, me inscribí en Uber Driver con tu enlace de referido y quisiera solicitar una landing personalizada a mi nombre."
   }
