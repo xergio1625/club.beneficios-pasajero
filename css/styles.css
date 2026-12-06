@@ -784,105 +784,6 @@ html[data-theme="dark"] .mobile-band {
   font-size: 0.78rem;
 }
 
-.driver-referral-section {
-  border-top: 1px solid var(--border);
-  background: var(--surface);
-}
-
-.driver-referral-layout {
-  display: grid;
-  gap: 48px;
-}
-
-.driver-referral-copy {
-  max-width: 680px;
-}
-
-.referral-reward {
-  display: grid;
-  grid-template-columns: 44px minmax(0, 1fr);
-  gap: 16px;
-  margin-block: 28px;
-  padding-block: 22px;
-  border-block: 1px solid var(--border);
-}
-
-.referral-reward > svg {
-  width: 34px;
-  height: 34px;
-  color: var(--primary);
-}
-
-.referral-reward span,
-.referral-reward strong {
-  display: block;
-}
-
-.referral-reward span {
-  margin-bottom: 4px;
-  color: var(--muted);
-  font-size: 0.76rem;
-  font-weight: 800;
-  text-transform: uppercase;
-}
-
-.referral-reward strong {
-  font-family: var(--font-display);
-  font-size: 1.35rem;
-  line-height: 1.25;
-}
-
-.referral-reward p,
-.referral-terms,
-.landing-offer-note {
-  color: var(--muted);
-  font-size: 0.82rem;
-}
-
-.referral-reward p {
-  margin: 8px 0 0;
-}
-
-.referral-terms {
-  max-width: 620px;
-  margin-top: 18px;
-}
-
-.landing-referral-offer {
-  padding: 28px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  background: var(--bg);
-}
-
-.landing-offer-icon {
-  display: grid;
-  width: 48px;
-  height: 48px;
-  margin-bottom: 24px;
-  place-items: center;
-  border-radius: var(--radius-md);
-  background: var(--primary-soft);
-  color: var(--primary);
-}
-
-.landing-offer-icon svg {
-  width: 24px;
-  height: 24px;
-}
-
-.landing-referral-offer .check-list {
-  margin-block: 24px;
-}
-
-.landing-referral-offer .button {
-  width: 100%;
-}
-
-.landing-offer-note {
-  margin: 16px 0 0;
-}
-
 .faq-list details {
   border-top: 1px solid var(--border);
 }
@@ -1210,27 +1111,6 @@ html[data-theme="dark"] .mobile-band {
   clip-path: inset(0);
 }
 
-.driver-referral-layout.reveal .driver-referral-copy,
-.driver-referral-layout.reveal .landing-referral-offer {
-  opacity: 0;
-  transition: opacity 700ms var(--ease), transform 700ms var(--ease);
-}
-
-.driver-referral-layout.reveal .driver-referral-copy {
-  transform: translateX(-30px);
-}
-
-.driver-referral-layout.reveal .landing-referral-offer {
-  transform: translateX(30px);
-  transition-delay: 100ms;
-}
-
-.driver-referral-layout.reveal.is-visible .driver-referral-copy,
-.driver-referral-layout.reveal.is-visible .landing-referral-offer {
-  opacity: 1;
-  transform: none;
-}
-
 .button svg,
 .text-link svg {
   transition: transform 200ms var(--ease);
@@ -1346,12 +1226,6 @@ html[data-theme="dark"] .mobile-band {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
-  .driver-referral-layout {
-    grid-template-columns: minmax(0, 1.15fr) minmax(320px, 0.85fr);
-    align-items: center;
-    gap: 72px;
-  }
-
   .faq-layout {
     grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr);
     gap: 80px;
@@ -1417,9 +1291,7 @@ html[data-theme="dark"] .mobile-band {
   }
 
   .reveal[data-reveal="heading"] h2,
-  .reveal[data-reveal="heading"] > p:not(.eyebrow),
-  .driver-referral-layout.reveal .driver-referral-copy,
-  .driver-referral-layout.reveal .landing-referral-offer {
+  .reveal[data-reveal="heading"] > p:not(.eyebrow) {
     opacity: 1;
     transform: none;
   }
